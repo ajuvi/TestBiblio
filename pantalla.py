@@ -1,7 +1,17 @@
-from biblioteca import consultar_llibres
-
+# from biblioteca import consultar_llibres, insertar_llibre
+import biblioteca as biblio
 def mostrar_llibres():
-    llibres = consultar_llibres()
+    llibres = biblio.consultar_llibres()
 
     for llibre in llibres:
         print(llibre["titol"], llibre["autor"])
+
+def inserir_llibre():
+    try:
+        titol = input("Introdueix el títol del llibre: ")
+        autor = input("Introdueix l'autor del llibre: ")
+        any_publicacio = int(input("Introdueix l'any de publicació del llibre: "))
+        disponible = int(input("Introdueix si el llibre està disponible (1 o 0): "))
+        biblio.insertar_llibre(titol, autor, any_publicacio, disponible)
+    except ValueError:
+        print("Error: L'any de publicació i la disponibilitat han de ser nombres enters.")
