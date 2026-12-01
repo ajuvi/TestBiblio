@@ -1,3 +1,4 @@
-from pantalla import mostrar_llibres
+#from pantalla import mostrar_llibres
+import pantalla as p
 
-mostrar_llibres()
+p.mostrar_llibres()
