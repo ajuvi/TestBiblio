@@ -4,6 +4,7 @@ import pantalla as p
 def mostrar_menu():
     print("1. Mostrar llibres")
     print("2. Inserir llibre")
+    print("3. Importar llibres")
     print("0. Sortir")
 
 def main():
@@ -16,6 +17,8 @@ def main():
             p.mostrar_llibres()
         elif op == 2:
             p.inserir_llibre()
+        elif op == 3:
+            p.afegir_llibres()
 
         print()
 

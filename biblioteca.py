@@ -1,6 +1,5 @@
 from db import DB
 
-
 def consultar_llibres():
     db = DB()
 
@@ -32,6 +31,35 @@ def insertar_llibre(titol, autor, any_publicacio, disponible):
         params = (titol, autor, any_publicacio, disponible)
 
         return db.execute_update(sql, params)
+
+    finally:
+        db.tancar()
+
+def afegir_llibres(llibres):
+    db = DB(transaccio=True)
+
+    try:
+        db.start_transaction()
+
+        for llibre in llibres:
+            sql = "INSERT INTO Llibre (titol, autor, any_publicacio, disponible) VALUES (%s, %s, %s, %s)"
+
+            params = (
+                llibre['titol'],
+                llibre['autor'],
+                llibre['any_publicacio'],
+                llibre['disponible']
+            )
+
+            db.execute_update(sql, params)
+
+        db.commit()
+        return True
+
+    except Exception as e:
+        db.rollback()
+        print(f"Error en afegir els llibres: {e}")
+        return False
 
     finally:
         db.tancar()
