@@ -58,12 +58,11 @@ def importar_llibres_fake(quantitat):
             db.execute_update(sql, params)
 
         db.commit()
-        return True
 
     except Exception as e:
         db.rollback()
-        print(f"Error en afegir els llibres: {e}")
-        return False
+        print(f"Registrant error de la capa d'accés: {e}")
+        raise e
 
     finally:
         db.tancar()

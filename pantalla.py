@@ -25,3 +25,5 @@ def importar_llibres_fake():
         print(f"S'han afegit {quantitat} llibres correctament.")
     except ValueError:
         print("Error: La quantitat ha de ser un nombre enter.")
+    except Exception as e:
+        print(f"Error en afegir els llibres: {e}")
