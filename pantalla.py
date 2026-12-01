@@ -14,7 +14,7 @@ def inserir_llibre():
         any_publicacio = int(input("Introdueix l'any de publicació del llibre: "))
         disponible = int(input("Introdueix si el llibre està disponible (1 o 0): "))
         biblio.insertar_llibre(titol, autor, any_publicacio, disponible)
+    except ValueError:
+        print("Error: La quantitat ha de ser un nombre enter.")
     except Exception as e:
-        print(f"Registrant error: {e}")
-        raise
-
+        print(f"Error en afegir el llibre: {e}")
