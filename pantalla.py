@@ -1,6 +1,5 @@
 # from biblioteca import consultar_llibres, insertar_llibre
 import biblioteca as biblio
-import dades as dades
 
 def mostrar_llibres():
     llibres = biblio.consultar_llibres()
@@ -19,11 +18,10 @@ def inserir_llibre():
         print("Error: L'any de publicació i la disponibilitat han de ser nombres enters.")
 
 
-def afegir_llibres():
+def importar_llibres_fake():
     try:
         quantitat = int(input("Introdueix la quantitat de llibres a afegir: "))
-        llibres = dades.generar_llibres(quantitat)
-        biblio.afegir_llibres(llibres)
+        biblio.importar_llibres_fake(quantitat)
         print(f"S'han afegit {quantitat} llibres correctament.")
     except ValueError:
         print("Error: La quantitat ha de ser un nombre enter.")

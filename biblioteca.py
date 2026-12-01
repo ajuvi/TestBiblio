@@ -1,4 +1,5 @@
 from db import DB
+import dades as dades
 
 def consultar_llibres():
     db = DB()
@@ -35,7 +36,10 @@ def insertar_llibre(titol, autor, any_publicacio, disponible):
     finally:
         db.tancar()
 
-def afegir_llibres(llibres):
+def importar_llibres_fake(quantitat):
+
+    llibres = dades.generar_llibres(quantitat)
+
     db = DB(transaccio=True)
 
     try:
