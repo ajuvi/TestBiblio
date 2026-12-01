@@ -27,7 +27,8 @@ def insertar_llibre(titol, autor, any_publicacio, disponible):
     db = DB()
 
     try:
-        sql = "INSERT INTO Llibre (titol, autor, any_publicacio, disponible) VALUES (%s, %s, %s, %s)"
+        sql = "INSERT INTO Llibre (titol, autor, any_publicacio, disponible)" \
+        " VALUES (%s, %s, %s, %s)"
 
         params = (titol, autor, any_publicacio, disponible)
 
